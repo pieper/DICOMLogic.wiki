@@ -17,7 +17,7 @@ This page contains instructions for testing the [DICOMLogic](https://github.com/
 ## Testing with AHI
 * Set up a linux machine.  The details of this are outside the scope of this page, since there are many options.  If you want to use a cloud, options include AWS EC2 or AppStreaming.  Just be sure the machine is capable of running OpenGL applications in a Linux desktop environment, ideally with a GPU.
 * Install [this build](https://s3.amazonaws.com/IsomicsPublic/Slicer-5.5.0-2023-11-15-linux-amd64.tar.gz) of 3D Slicer, which comes with the [ahi_retrieve](https://github.com/aws-samples/aws-healthimaging-samples/tree/main/ahi-batch-image-frame-retrieve) and available for use from  the Slicer Python environment.
-* Set the [AWS environment variables](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-envvars.html) that provide access to your AWI DICOM Store.
+* Set the [AWS environment variables](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-envvars.html) that provide access to your AWI DICOM Store.  Be sure these variables are set correctly in the shell you use to launch Slicer.
 * Download the [example ahi.py](https://github.com/pieper/DICOMLogic/blob/main/examples/ahi.py) to your local directory and edit the `[datastoreId](https://github.com/pieper/DICOMLogic/blob/main/examples/ahi.py#L8)` variable to identify your datastore.
 * Index the metadata from your dicom store into the local Slicer dicom database with this command:
 ```
@@ -33,3 +33,5 @@ Note: indexing the database is not optimized and may take several minutes even f
 ## Known Issues
 * Only Scalar Volumes are currently supported.  This includes the most widely used DICOM instances, such as CT, MRI, PET, and other medical imaging modalities.  Other DICOM, less common, data types such as segmentations or structured reports will not work and may generate errors.
 * After loading a volume, an empty dialog box with the title "Processing" may be displayed.  Just close that box.
+* Indexing a datastore is slower than it could be.
+* Some error messages are logged to the console that should be cleaned up in future versions.
