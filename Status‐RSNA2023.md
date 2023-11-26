@@ -20,10 +20,14 @@ This page contains instructions for testing the [DICOMLogic](https://github.com/
 * Set the [AWS environment variables](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-envvars.html) that provide access to your AWI DICOM Store.
 * Download the [example ahi.py](https://github.com/pieper/DICOMLogic/blob/main/examples/ahi.py) to your local directory and edit the `[datastoreId](https://github.com/pieper/DICOMLogic/blob/main/examples/ahi.py#L8)` variable to identify your datastore.
 * Index the metadata from your dicom store into the local Slicer dicom database with this command:
-`./Slicer-5.5.0-2023-11-15-linux-amd64/Slicer --python-script ahi.py --index`
+```
+./Slicer-5.5.0-2023-11-15-linux-amd64/Slicer --python-script ahi.py --index
+```
 Note: indexing the database is not optimized and may take several minutes even for a small number of studies.
 * For subsequent testing you can run the same script without the `--index` flag to load data:
-`./Slicer-5.5.0-2023-11-15-linux-amd64/Slicer --python-script ahi.py`
+```
+./Slicer-5.5.0-2023-11-15-linux-amd64/Slicer --python-script ahi.py
+```
 * Use the [Slicer DICOM module](https://slicer.readthedocs.io/en/latest/user_guide/modules/dicom.html) as usual.
 
 ## Known Issues
