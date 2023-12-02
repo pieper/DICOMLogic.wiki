@@ -35,3 +35,4 @@ Note: indexing the database is not optimized and may take several minutes even f
 * After loading a volume, an empty dialog box with the title "Processing" may be displayed.  Just close that box.
 * Indexing a datastore is slower than it could be.
 * Some error messages are logged to the console that should be cleaned up in future versions.
+Any other issues you find should be [reported here](https://github.com/pieper/DICOMLogic/issues).
